@@ -50,3 +50,18 @@ def test_dahua_ptz_online(page: Page):
             f"Captured content: {text_content}. "
             f"Screenshot saved as debug_failed_camera.png"
         )
+    
+
+         
+    # Click the "Alerts" button
+    page.get_by_role("button", name="Alerts").click()
+
+    # Click the dropdown (Alert rule: All)
+    page.get_by_text("Alert rule: All").click()
+
+    # Select the option
+    
+    page.get_by_role("option", name="Is there any security concern?").click()
+
+    # ✅ Optional: Add assertion to confirm selection worked
+    expect(page.get_by_text("Is there any security concern")).to_be_visible()
